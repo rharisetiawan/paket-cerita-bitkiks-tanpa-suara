@@ -24,10 +24,11 @@ KERJA=$PWD/kerja KODE=penutup node render2.js semua 8   # sekali saja
 bash uji.sh T33 1.4,6,26 3                              # contoh beberapa detik
 bash lima.sh lima.log T33                               # render penuh dan periksa
 bash gabung.sh T33 "Ulat Mencari Kamar"                 # gabung jadi mp4
+NAMA="clay Kubi baru" bash gabung.sh T33 "Ulat Mencari Kamar"   # sama, dengan akhiran nama lain
 ```
 
-Hasil sementara masuk ke `video/alat-clay/kerja/`, yang tidak ikut disimpan di sini. Cerita baru: tambahkan `Txx.js`, daftarkan di `utama.js`, lalu jalankan `npm run bangun` lagi. Video T03 dibuat dengan alur lama (`render.js` dan `suara.py`), jadi langkah di atas tidak berlaku untuknya.
+Hasil sementara masuk ke `video/alat-clay/kerja/`, yang tidak ikut disimpan di sini. Cerita baru: tambahkan `Txx.js`, daftarkan di `utama.js`, lalu jalankan `npm run bangun` lagi. Gambar T03 dibuat dari `clay.js` lewat `render.js` (dijalankan otomatis oleh `lima.sh`), dan suaranya dari `suara.py`.
 
-Bentuk Kubi diatur oleh `kubi()` di `mesin_tambah.js`. Video `T..` yang sudah ada masih memakai Kubi lama; kalau dirender ulang, otomatis memakai Kubi baru.
+Bentuk Kubi diatur oleh `kubi()` di `mesin_tambah.js`. Video `T..` dengan akhiran `clay Kubi baru` memakai bentuk baru; yang berakhiran `clay` saja adalah versi lama.
 
 Nyalakan label AI saat mengunggah video.
