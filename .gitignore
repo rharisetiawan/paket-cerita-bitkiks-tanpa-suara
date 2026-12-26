@@ -1,0 +1,13 @@
+# paket terpasang
+node_modules/
+# hasil sementara render (gambar, wav, bundel)
+video/alat-clay/kerja/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+# rahasia
+.env
+.env.*
+*.pem
+*.key

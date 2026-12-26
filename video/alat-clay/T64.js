@@ -1,0 +1,31 @@
+import * as M from './mesin.js';const{kubi,oyen,taruh,raih,teks,seg,lerp,cl,puncak,angka6,pikir}=M;
+const BESAR={pos:[0,1400,2820],ke:[0,345,0],fov:33.4};
+const nomor=(t,siput=0)=>{const q=M.G(angka6());q.rotation.z=-Math.PI/2;const g=M.G(q);g.rotation.x=-Math.PI/2;g.position.y=11;taruh(g,0,0,0,2.7);
+ if(siput>0){const k=M.clay(0xf6c9a0),e=M.G();for(const z of[-1,1]){const h=(z>0?34:42)*siput;e.add(M.tabung([M.V(z*4,0,0),M.V(z*8,h*.5,1),M.V(z*13,h,2)],3.6,k,10));e.add(M.bola(11*siput,11*siput,10*siput,M.clay(0xffffff,{b:.1}),z*13,h+6,2));e.add(M.bola(5*siput,6.2*siput,3.4,M.NAV(),z*13+1.5,h+6,11*siput))}e.add(M.tabung([M.V(-8,-8,13),M.V(0,-13,14.5),M.V(8,-8,13)],2,M.NAV(),10));taruh(e,160,44,86,2.3)}};
+const mini=k=>{const q=M.G(angka6());q.scale.setScalar(.82);q.rotation.z=k?Math.PI:0;return q};
+const tangan=(t,oy)=>{const m=oy?M.clay(0xf6ead0,{r:.6}):M.NAV(),l=oy?M.clay(0xea8322,{r:.6}):M.NAV(),d=oy?1:-1,w=Math.sin(t*9)*10;taruh(M.G(M.tabung([M.V(d*230,20,10),M.V(d*170,24,14+w*.2),M.V(d*(118+w*.4),20,16)],oy?13:9,l,16),M.bola(18,16,18,m,d*(112+w*.4),20,16,.4)),0,0,0,2.2)};
+const atas=oy=>({pos:[0,1750,0],ke:[0,0,0],up:[oy?-1:1,0,0],fov:33.4});
+export default{kode:'T64',judul:'Enam atau Sembilan',dur:30,latar:{jenis:'taman'},
+bunyi:[['burung',.3,.12],['langkah',.1,1.3,11,.3,1,-.9,-.4],['langkah',.1,1.3,12,.26,1.35,.9,.4],['pop',1.7,.25],['wus',2.2,.15],['pop',2.35,.18],['tap',2.8,.3],['tap',3.3,.3],['wus',4.4,.15],['pop',4.55,.18],['tap',5,.3],['tap',5.5,.3],['pop',6.75,.2],['pop',7.35,.16],['tap',8,.4],['tap',8.5,.4],['tap',9,.4],['wus',10,.2],['huff',10.4,.35],['huff',11.6,.35],['huff',12.8,.3],['burung',13,.1],['pop',14.3,.16],['langkah',15.2,17.3,11,.3,1,-.4,.4],['langkah',15.2,17.3,12,.26,1.35,.4,-.4],['wus',17.8,.15],['ting',18.2,.3,1200],['wus',19.5,.15],['ting',19.8,.3,1500],['seru',20.95,.35],['pop',21,.25],['pop',22.3,.16],['lonceng',22.9,.24,1046],['pop',25.2,.16],['lonceng',25.3,.26,1318],['lonceng',25.45,.26,1568],['plek',25.95,.45],['pop',27,.3],['hop',27,.2],['meong',27.8,.12],['burung',28,.12]],
+adegan(t){let tx='',cam=BESAR;
+ if(t<7){if(t>2.2&&t<4.4||t>=4.4&&t<6.6){const oy=t>=4.4;nomor(t);tangan(t,oy);cam=atas(oy);tx=oy?teks(t,4.55,6.55,['Bukan, sembilan!'],{f:140}):teks(t,2.35,4.35,['Ini enam!'],{f:150})}
+  else{const a=seg(t,.1,1.3),r=t>6?1:0;nomor(t);kubi({x:lerp(-820,-345,a),s:2.05,z:-30,hadap:.6,jalan:a<1?1:0,lx:7,ly:-8,mulut:'besar',kanan:a>=1?[84,84+Math.sin(t*9)*5,30]:undefined},t);oyen({x:lerp(820,345,a),s:2,z:-30,hadap:-.6,jalan:a<1?1:0,lx:-7,ly:-6,mulut:'buka',kiri:a>=1?[-74,80+Math.sin(t*8)*5,34]:[-54,58,32]},t);pikir(t,r?6.6:1.65,r?6.98:2.3,-270,720,[-330,470],mini(0),.62);pikir(t,r?6.6:1.8,r?6.98:2.3,270,720,[330,500],mini(1),.62)}}
+ else if(t<14){nomor(t);const b=seg(t,9.8,10.4),h=Math.sin(t*12.5)*(1-b),hf=[10.4,11.6,12.8].reduce((a,j)=>a+puncak(t,j,j+.5),0);
+  kubi({x:-345,s:2.05,z:-30,hadap:lerp(.6,-.75,b),lx:lerp(7,-5,b),alis:'marah',mulut:b<.5?'besar':'cemberut',mata:b>.9&&t>11&&t<12.8?'tutup':'biasa',sq:-hf*.05,lompat:Math.max(0,h)*10,kanan:[lerp(84,-22,b),lerp(84,76,b)+h*10,lerp(30,70,b)],kiri:[lerp(-76,22,b),lerp(62,66,b),lerp(16,74,b)]},t);
+  oyen({x:345,s:2,z:-30,hadap:lerp(-.6,.75,b),lx:lerp(-7,5,b),alis:'marah',mulut:b<.5?'buka':'cemberut',sq:-hf*.04,naik:Math.max(0,-h)*10,kiri:[lerp(-74,20,b),lerp(80,76,b)-h*10,lerp(34,50,b)],kanan:[lerp(54,-20,b),lerp(58,66,b),lerp(32,56,b)]},t);
+  
+  for(const j of[10.4,11.6,12.8])for(const sx of[-1,1])for(let i=0;i<3;i++){const g=(t-j-i*.1)/.9;if(g>0&&g<1)taruh(M.bola((8+12*g)*(1-g*.7),(8+12*g)*(1-g*.7),8*(1-g),M.clay(0xffffff,{r:.8}),0,0,0),sx*(400+70*g+i*16),430+150*g+i*12,-60)}
+  tx=teks(t,7.35,13.85,['Aku benar.','Kamu salah!'])}
+ else if(t<22){nomor(t);if(t>17.8&&t<20.8){const oy=t<19.3;cam=atas(oy);const m=t;if(oy)taruh(M.G(M.tabung([M.V(230,20,10),M.V(170,24,14),M.V(122,20,16)],9,M.NAV(),16),M.bola(18,16,18,M.NAV(),116,20,16,.4)),0,0,0,2.2);else taruh(M.G(M.tabung([M.V(-230,20,10),M.V(-170,24,14),M.V(-122,20,16)],13,M.clay(0xea8322,{r:.6}),16),M.bola(18,16,18,M.clay(0xf6ead0,{r:.6}),-116,20,16,.4)),0,0,0,2.2);tx=oy?teks(t,17.9,19.25,['Kubi: sembilan?'],{f:134}):teks(t,19.4,20.75,['Oyen: enam?'],{f:140})}
+  else{const p=seg(t,15.2,17.3),jl=p>0&&p<1?1:0,an=Math.PI*(1-p),b=1-seg(t,14.2,14.7),kg=t>20.8;const kx=Math.cos(an)*345,kz=-30-Math.sin(an)*250,ox=-Math.cos(an)*345,oz=-30+Math.sin(an)*330;
+   const hk=p<1?lerp(lerp(.6,1.3,cl(p*5)),-.6,seg(p,.8,1)):-.6,ho=p<1?lerp(lerp(-.6,-1.3,cl(p*5)),.6,seg(p,.8,1)):.6;
+   kubi({x:kx,z:kz,s:2.05,hadap:lerp(hk,-.75,b),jalan:jl,lx:kg?-7:hk*8,ly:kg?2:-7,mulut:kg?'o':b>.5?'cemberut':jl?'senyum':'datar',lompat:puncak(t,20.95,21.3)*20,kiri:kg?[-52,112,66]:undefined,kanan:kg?[52,112,66]:undefined},t);
+   oyen({x:ox,z:oz,s:2,hadap:lerp(ho,.75,b),jalan:jl,lx:kg?7:ho*8,ly:kg?2:-7,mulut:kg?'o':b>.5?'cemberut':'biasa',naik:puncak(t,20.95,21.3)*20,kiri:kg?[-50,96,60]:[-54,58,32],kanan:kg?[50,96,60]:[54,58,32]},t);
+   if(kg)for(const x of[-345,345]){const q=M.seru();q.scale.setScalar(M.back(cl((t-20.95)/.25))+.001);taruh(q,x,520,0)}tx=teks(t,14.3,17.6,['Coba berdiri','di tempatku'])}}
+ else{const d=seg(t,22.2,23.4),tw=t>25.9,ml=seg(t,24,24.6)*.2*(tw?.4:1),s=M.back(cl((t-27)/.4))*(t>27?1:0),jl=d>0&&d<1?1:0;nomor(t,s);cam={...BESAR,pos:[0,1400-90*seg(t,22,27),2820-300*seg(t,22,27)]};
+  const hp=t<25.95?seg(t,25.6,25.95):1-seg(t,26.5,26.9);const kx=lerp(345,140,d),ox=lerp(-345,-150,d),zz=lerp(-30,-250,d);const P=[0,330,zz+90];
+  const k={x:kx,z:zz,s:2.05,hadap:lerp(-.6,-.12,d),jalan:jl,rot:-ml*57,lx:-3,ly:t<25.6?-8:0,mulut:'besar',mata:tw&&t<27||t>28?'tawa':'biasa',lompat:tw?Math.abs(Math.sin((t-25.9)*7))*10:0};k.kiri=hp>0?[lerp(-76,-66,hp),lerp(62,134,hp),lerp(16,40,hp)]:[-76,62,16];kubi(k,t);
+  const o={x:ox,z:zz,s:2,hadap:lerp(.6,.12,d),jalan:jl,miring:-ml,lx:4,ly:t<25.6?-8:0,mulut:'buka',mata:tw&&t<27||t>28?'tawa':'biasa',naik:tw?Math.abs(Math.sin((t-25.9)*7+.6))*12:0,kanan:hp>0?[lerp(54,68,hp),lerp(58,134,hp),lerp(32,40,hp)]:[54,58,32]};oyen(o,t);M.kilau(t,25.95,0,320,zz+120,.8);
+  if(t>27.2){const h=M.hati();h.scale.setScalar(M.back(cl((t-27.2)/.3))*.8);taruh(h,0,560+Math.sin(t*4)*8,-250)}
+  tx=teks(t,22.3,25,['Oh…'],{f:150})+teks(t,25.2,30.5,['dua-duanya','bisa benar!'],{c:M.KUNING})}
+ return{cam,tx}}};
