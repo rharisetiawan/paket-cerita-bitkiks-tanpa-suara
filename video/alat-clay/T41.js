@@ -6,12 +6,12 @@ bunyi:[['pop',.35,.16],['ting',.9,.16,2093],['ting',1.5,.16,2349],['wus',3.9,.14
 adegan(t){let tx='',cam=M.sudut(13,2800-10*(t%7),335);
  if(t<7){const a=seg(t,3.7,4.3)*(1-seg(t,5.8,6.1)),g=t>4.3&&t<5.8?Math.sin((t-4.3)*17)*18:0,k={x:-255,s:2.15,z:0,hadap:.4,lx:7,ly:0,mulut:t>6?'o':'senyum'},o={x:265,s:2.1,z:0,hadap:-.4,lx:-6,ly:t<3.5?5:0,mulut:t>6?'o':'buka'};
   const J=[5,235+g,75];k.kanan=t<6?raih(k,[lerp(-110,J[0]-22,a),lerp(140,J[1],a),lerp(30,J[2],a)]):[lerp(76,58,seg(t,6,6.3)),lerp(62,128,seg(t,6,6.3)),lerp(16,60,seg(t,6,6.3))];k.kiri=D;const L=[-52,118+Math.sin(t*5)*5,40],q=raih(o,[J[0]+22,J[1],J[2]]);o.kiri=[0,1,2].map(i=>lerp(L[i],q[i],a));o.kanan=[52,118-Math.sin(t*5)*5,40];if(t>6)k.ly=5;
-  kubi(k,t);oyen(o,t);kk(o,o.kiri);kk(o,o.kanan);if(t>4.6)kk(k,k.kanan,14,seg(t,4.6,5.6));M.kilau(t,.9,...tangan(o,o.kiri),1);M.kilau(t,1.5,...tangan(o,o.kanan),1);M.kilau(t,6.1,...tangan(k,k.kanan),1.1);
+  kubi({...k,tepat:1},t);oyen(o,t);kk(o,o.kiri);kk(o,o.kanan);if(t>4.6)kk(k,k.kanan,14,seg(t,4.6,5.6));M.kilau(t,.9,...tangan(o,o.kiri),1);M.kilau(t,1.5,...tangan(o,o.kanan),1);M.kilau(t,6.1,...tangan(k,k.kanan),1.1);
   tx=teks(t,.35,3.9,['Anggap bubuk hijau','ini kuman'])+teks(t,4.05,6.85,['Salaman…'],{f:150})}
  else if(t<14){cam=M.sudut(16,2640-10*(t-7),330);taruh(meja(660,100,280,0xf0c24b),0,0,70);const X=[-215,0,215],T0=[8.2,9.7,11.2],P=[[-215,175,95],[0,190,95],[215,160,95]],k={x:0,y:44,s:2.15,z:-205,ly:-6,mulut:'senyum',kiri:[-60,110,40],kanan:[60,110,40]};
   const h=T0.map(j=>seg(t,j-.45,j)*(1-seg(t,j+.35,j+.75)));k.lx=h[0]>.2?-9:h[2]>.2?9:0;k.hadap=(h[2]-h[0])*.25;if(h[0]>0){const q=raih(k,P[0]);k.kiri=k.kiri.map((v,i)=>lerp(v,q[i],h[0]))}for(const i of[1,2])if(h[i]>0){const q=raih(k,P[i]);k.kanan=k.kanan.map((v,u)=>lerp(v,q[u],h[i]))}
   const kg=t>11.95;if(kg){k.mulut='o';k.alis='cemas';k.ly=-3;k.lx=Math.sin(t*4)*8;k.kiri=[-66,128,40];k.kanan=[66,128,40];k.lompat=puncak(t,11.95,12.35)*16;const s=M.seru();s.scale.setScalar(M.back(cl((t-12)/.25))+.001);if(t>12)taruh(s,0,470,-190)}
-  kubi(k,t);kk(k,k.kiri);kk(k,k.kanan);taruh(apel(),X[0],100,95,2);taruh(cangkir(),X[1],100,95,1.9);taruh(bolaMain(),X[2],100,95,1.75);
+  kubi({...k,tepat:1},t);kk(k,k.kiri);kk(k,k.kanan);taruh(apel(),X[0],100,95,2);taruh(cangkir(),X[1],100,95,1.9);taruh(bolaMain(),X[2],100,95,1.75);
   const z=T0.map(j=>seg(t,j,j+.35));kuman(X[0],156,95,68,16,1,z[0]);kuman(X[1],155,95,58,14,2,z[1]);kuman(X[2],158,95,60,15,3,z[2]);T0.forEach((j,i)=>M.kilau(t,j+.1,X[i],165,190,1.1));
   tx=teks(t,7.35,9.35,['Pegang apel…'],{f:140})+teks(t,9.45,11.6,['…cangkir, bola…'],{f:140})+teks(t,11.8,13.95,['…semua','ikut kena!'])}
  else{const s4=t>=22;cam=M.sudut(19,2960-12*(t-14)*.7,345);const k={x:-315,s:2.1,z:-20,hadap:.42,lx:7,ly:-6},o={x:318,s:2,z:-20,hadap:-.45,lx:-7,ly:-6,mulut:'biasa'};let gy=.3,kn=1,on=1;
@@ -25,5 +25,5 @@ adegan(t){let tx='',cam=M.sudut(13,2800-10*(t%7),335);
    for(let i=0;i<12;i++){const a=22.8+i*.55,u=(t-a)/2.6;if(u>0&&u<1)M.gelembung((M.rnd(i)-.5)*520+Math.sin(t*2+i)*18,300+u*420,60+M.rnd(i+3)*60,(12+M.rnd(i+5)*15)*Math.min(1,(1-u)*6))}M.cincinAir(t,25.55,0,AIR+6,40,2);M.percik(t,25.55,0,AIR,60,10,.6);
    if(t>25.6)for(let i=0;i<16;i++){const y=lerp(AIR-20,26,cl((t-25.6-M.rnd(i)*.5)/2));kuman((M.rnd(i+2)-.5)*280,y,40+M.rnd(i+8)*60,1,1,i,1)}
    tx=teks(t,22.3,25.7,['Pakai sabun,','gosok, gosok…'])+teks(t,26.05,30.5,['…baru bersih!'],{f:144,c:M.KUNING})}
-  kubi(k,t);oyen(o,t);if(kn>.02){kk(k,k.kiri,14,kn);kk(k,k.kanan,14,kn)}if(s4&&on>.02){kk(o,o.kiri,14,on);kk(o,o.kanan,14,on)}baskom(0,20,gy,t)}
+  kubi({...k,tepat:1},t);oyen(o,t);if(kn>.02){kk(k,k.kiri,14,kn);kk(k,k.kanan,14,kn)}if(s4&&on>.02){kk(o,o.kiri,14,on);kk(o,o.kanan,14,on)}baskom(0,20,gy,t)}
  return{cam,tx}}};

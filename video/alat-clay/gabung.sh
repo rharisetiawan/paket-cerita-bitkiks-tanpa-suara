@@ -1,5 +1,5 @@
-# gabung.sh KODE "Judul" : gambar + penutup + efek suara -> mp4 siap kirim, lalu diperiksa
-set -e; A=$(cd "$(dirname "$0")" && pwd); K=${KERJA:-$A/kerja}; mkdir -p "$K"; V=$(dirname "$A"); cd $K; C=$1; F="$V/$C $2 - clay (efek suara).mp4"; D=$C
+# gabung.sh KODE "Judul" : gambar + penutup + efek suara -> mp4 siap kirim, lalu diperiksa; NAMA="clay Kubi baru" mengganti akhiran nama berkas
+set -e; A=$(cd "$(dirname "$0")" && pwd); K=${KERJA:-$A/kerja}; mkdir -p "$K"; V=$(dirname "$A"); cd $K; C=$1; F="$V/$C $2 - ${NAMA:-clay} (efek suara).mp4"; [ -e "$F" ] && [ -z "$TIMPA" ] && { echo "sudah ada: $F (pakai TIMPA=1 untuk mengganti)"; exit 1; }; D=$C
 if [ $C = T03 ]; then D=kubi-oyen; python3 $A/suara2.py penutup.json penutup.wav; ffmpeg -v error -y -i sfx.wav -i penutup.wav -filter_complex "[0:a]atrim=0:34.3,afade=t=out:st=33.9:d=0.4,apad=whole_dur=39[a];[1:a]volume=0.8,adelay=34000:all=1[b];[a][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.84:level=0[o]" -map "[o]" T03.wav; else python3 $A/suara2.py $C.json $C.wav penutup.json; fi
 n=$(ls $D/*.jpg | wc -l); T=$(python3 -c "print($n/12+5)")
 ffmpeg -v error -y -framerate 12 -i $D/f%04d.jpg -framerate 12 -i penutup/f%04d.jpg -i $C.wav -filter_complex "[0:v]setsar=1[a];[1:v]setsar=1[b];[a][b]concat=n=2:v=1,fps=24,format=yuv420p[v]" -map "[v]" -map 2:a -c:v libx264 -threads 2 -preset medium -crf 22 -maxrate ${R:-1450k} -bufsize 2800k -c:a aac -b:a 160k -t $T -movflags +faststart "$F"
