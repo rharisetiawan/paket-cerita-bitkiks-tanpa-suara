@@ -122,7 +122,7 @@ def kunyah():
     x=np.zeros(int(SR*.5))
     for s in(0,.13,.26): t=T(.09); y=pita(derau(len(t)),500,3200)*np.exp(-t*42)*1.2+np.sin(fase(300-900*t))*np.exp(-t*60)*.5; k=int(s*SR); x[k:k+len(y)]+=y
     return x
-F=dict(hatsyi=hatsyi,decit=decit,setrum=setrum,kunyah=kunyah,boing=boing,derit=derit,kring=kring,rem=rem,belah=belah,balon=balon,kempis=kempis,uap=uapS,napas=napas,tiup=tiup,klik=klik,putar=putar,gajah=gajahS,byur=byur,tuang=tuang,siram=siram,gosok=gosok,kecipak=kecipak,dengkur=dengkur,tumbuh=tumbuh,terbit=terbit,jangkrik=jangkrik,kokok=kokok,kepak=kepak,robot=robotS,pop=pop,wus=lambda:sret(.45,400,3000),plung=plung,glub=glub,tap=lambda:tap(1),remas=remas,ting=lambda f=1200:ting(f),lonceng=lambda f=1046.5:lonceng(f),tetes=lambda:tik(.85),sret=lambda:sret(.32,800,5000),plek=plek,meong=meong,hop=hop,cicak=kcicak,krak=krak,gaung=gaung,seru=seru_,klontang=klontang,pluk=pluk,huff=huff,burung=burung)
+F=dict(hatsyi=hatsyi,decit=decit,setrum=setrum,kunyah=kunyah,boing=boing,derit=derit,kring=kring,rem=rem,belah=belah,balon=balon,kempis=kempis,uap=uapS,napas=napas,tiup=tiup,klik=klik,putar=putar,gajah=gajahS,byur=byur,tuang=tuang,siram=siram,gosok=gosok,kecipak=kecipak,dengkur=dengkur,tumbuh=tumbuh,terbit=terbit,jangkrik=jangkrik,kokok=kokok,kepak=kepak,robot=robotS,pop=pop,wus=lambda:sret(.45,400,3000),plung=plung,glub=glub,tap=lambda p=1:tap(p),remas=remas,ting=lambda f=1200:ting(f),lonceng=lambda f=1046.5:lonceng(f),tetes=lambda:tik(.85),sret=lambda:sret(.32,800,5000),plek=plek,meong=meong,hop=hop,cicak=kcicak,krak=krak,gaung=gaung,seru=seru_,klontang=klontang,pluk=pluk,huff=huff,burung=burung)
 for e in E:
     nm,s=e[0],e[1]
     if nm=='langkah':

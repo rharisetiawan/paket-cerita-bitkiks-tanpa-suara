@@ -6,12 +6,13 @@ const W=810,H=1440,NV=0x14295f,KN=0xf4b01c,OR=0xf4602a,OR2=0xff8a45,KL=0xb9784c,
 let ren,scene,cam,rt,acc,quad,qs,qc,keys,dome,env;const seedU={value:0},mats=new Map();
 const GL=`uniform float uS;varying vec3 vOb;float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float clayH(vec3 p){float a=ns(p*.045+uS*.13),b=ns(p*.13+7.+uS*.37);float ph=p.x*.55+p.y*.8+p.z*.4+a*26.;return a*5.+b*1.7+sin(ph*1.55)*.055*smoothstep(.45,.75,b)+ns(p*.9)*.22;}`;
+float clayH(vec3 p){float a=ns(p*.045+uS*.13),b=ns(p*.13+7.+uS*.37);float ph=p.x*.55+p.y*.8+p.z*.4+a*26.;return a*5.+b*1.7+sin(ph*1.55)*.055*smoothstep(.45,.75,b)+ns(p*.9)*.22;}
+float clayS(vec3 p){vec3 q=p+uS*2.3;return ns(q*.07+3.)*1.25+ns(q*.16+9.)*.62+ns(q*.34)*.2;}`;
 function clay(c,o={}){const id=c+JSON.stringify(o);if(mats.has(id))return mats.get(id);const m=new T.MeshStandardMaterial({color:c,roughness:o.r??.6,envMapIntensity:(o.e??.35)*.55,side:o.dua?T.DoubleSide:T.FrontSide,vertexColors:!!o.vc});
  m.onBeforeCompile=s=>{s.uniforms.uS=seedU;s.uniforms.uB={value:o.b??1};s.uniforms.uH={value:new T.Vector4(...(o.lub||[0,0,0,0]))};
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform vec4 uH;'+GL).replace('#include <clipping_planes_fragment>','if(uH.w>0.&&distance(vOb,uH.xyz)<uH.w)discard;').replace('#include <normal_fragment_maps>',`{float h=clayH(vOb)*uB*KS;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);normal=normalize(abs(dt)*normal-g);}`.replace('KS',(o.k??.02).toFixed(4)))};
- m.customProgramCacheKey=()=>'clay'+(o.k??.02)+!!o.vc+!!o.dua;mats.set(id,m);return m}
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform vec4 uH;'+GL).replace('#include <clipping_planes_fragment>','if(uH.w>0.&&distance(vOb,uH.xyz)<uH.w)discard;').replace('#include <normal_fragment_maps>',`{float h=HF(vOb)*uB*KS;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);normal=normalize(abs(dt)*normal-g);}`.replace('KS',(o.k??.02).toFixed(4)).replace('HF',o.h?'clayS':'clayH'))};
+ m.customProgramCacheKey=()=>'clay'+(o.k??.02)+!!o.h+!!o.vc+!!o.dua;mats.set(id,m);return m}
 const nz=(x,y,z)=>Math.sin(x*.061+1.3)*Math.cos(y*.053+.4)+Math.sin(y*.047+z*.071+2.1)*.8+Math.sin(z*.083+x*.037)*.6;
 function benjol(g,a){const p=g.attributes.position;if(!g.attributes.normal)g.computeVertexNormals();const n=g.attributes.normal;for(let i=0;i<p.count;i++){const d=nz(p.getX(i),p.getY(i),p.getZ(i))*a;p.setXYZ(i,p.getX(i)+n.getX(i)*d,p.getY(i)+n.getY(i)*d,p.getZ(i)+n.getZ(i)*d)}g.computeVertexNormals();return g}
 const mesh=(g,m,x=0,y=0,z=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;return q};
@@ -52,7 +53,7 @@ function kubi(k,t){const G=new T.Group(),s=k.s/100,{rot=0,sq=0,lompat=0,jalan=0,
   const sp=t-13.72;if(sp>0&&sp<1.35){const tm=cl(sp/.35),bi=clay(0x7ccbff,{r:.15,e:.9,b:.5});[[-23,-46,88,7.5],[-12,-24,128,7.5],[0,-1,60,8.5],[13,23,134,7.5],[24,46,84,7.5]].forEach(([x0,x1,hh,r],i)=>{const e=cl(tm*1.15-i%2*.12),q=sp>.5?cl((sp-.5)/.8):0;if(e<.05||q>.97)return;const y0=Y(5),yb=Y(8+hh*e),ya=Math.max(yb+1,y0+10-(q*(y0+10-yb)));const pts=q<.06?[V(x0,y0-3,26),V((x0+x1)/2,y0+8,44),V(x1,Math.max(yb,y0-22),59),V(x1,yb,60)]:[V(x1,ya,60),V(x1+.5,(ya+yb)/2,61),V(x1,yb,60)];B.add(tabung(pts,r*(1-q*.35),bi,24))})}}
  G.scale.setScalar(s);return G}
 function oyen(o,t){const G=new T.Group(),{naik=0,sq=0,jalan=0,rot=0,kanan,kiri}=o;let mata=o.mata;if(mata==='biasa'&&(t+.7)%3.3>3.12)mata='tutup';
- const OY=clay(0xea8322,{r:.6,b:1.1}),OT=clay(0xc95a14,{r:.6}),KR=clay(0xf6ead0,{r:.6}),PK=clay(0xf093a0),nv=NAV(),f=Math.sin(t*12)*jalan,b=Math.abs(Math.sin(t*12))*7*jalan;
+ const OY=clay(0xea8322,{r:.62,h:1,e:.15}),OT=clay(0xc95a14,{r:.62,h:1,e:.15}),KR=clay(0xf6ead0,{r:.62,h:1,e:.15}),PK=clay(0xf093a0),nv=NAV(),f=Math.sin(t*12)*jalan,b=Math.abs(Math.sin(t*12))*7*jalan;
  G.position.y=naik*o.s/100;const R=new T.Group();R.rotation.y=o.hadap;R.rotation.z=-rot*Math.PI/180;R.scale.set(1+sq*.7,1-sq,1+sq*.7);G.add(R);
  for(const[sx,q]of[[-23,f],[23,-f]]){const up=Math.max(0,q)*10,lp=naik>30?-6:0;R.add(tabung([V(sx,50+b),V(sx,34+b*.6),V(sx,20+up+lp,q*12)],16,OY,8));R.add(bola(20,11,27,KR,sx,11+up+lp,8+q*14,.4))}
  const A=new T.Group();A.position.y=b;R.add(A);

@@ -15,6 +15,7 @@ mulai=pot("export function mulai(){"," dekor=new T.Group()")
 mulai=g(mulai,"export function mulai(){","function siapkan(){")
 awal="""import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 export const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ss=k=>{k=cl(k);return k*k*(3-2*k)},seg=(t,a,b)=>ss((t-a)/(b-a)),back=k=>{k=cl(k);const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)},rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},puncak=(t,a,b)=>t>a&&t<b?Math.sin((t-a)/(b-a)*Math.PI):0;
 const W=810,H=1440;export const NV=0x14295f,KN=0xf4b01c,OR=0xf4602a,OR2=0xff8a45,HJ=0x35b877,MR=0xe0394f;let BG=0x62acd6;
