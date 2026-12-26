@@ -8,6 +8,7 @@
 - `Prompt 1` sampai `Prompt 8`: prompt gambar per kelompok cerita.
 - `sketsa/`: sketsa empat adegan tiap cerita.
 - `video/`: video clay yang sudah jadi, 20 dari 80 cerita (1080×1920).
+- `video/B01` sampai `B05`: lima cerita baru di luar 80 cerita, dengan bentuk Kubi yang baru: Domino Berbaris, Bayangan Raksasa, Tiga Warna Ajaib, Boneka Berparasut, Sandi Rahasia.
 - `alat/`: naskah semua cerita (`semua.js`) dan pembuat dokumen serta sketsa.
 - `video/alat-clay/`: pembuat video clay. `video/alat/` adalah versi 2D awal.
 
@@ -26,5 +27,7 @@ bash gabung.sh T33 "Ulat Mencari Kamar"                 # gabung jadi mp4
 ```
 
 Hasil sementara masuk ke `video/alat-clay/kerja/`, yang tidak ikut disimpan di sini. Cerita baru: tambahkan `Txx.js`, daftarkan di `utama.js`, lalu jalankan `npm run bangun` lagi. Video T03 dibuat dengan alur lama (`render.js` dan `suara.py`), jadi langkah di atas tidak berlaku untuknya.
+
+Bentuk Kubi diatur oleh `kubi()` di `mesin_tambah.js`. Video `T..` yang sudah ada masih memakai Kubi lama; kalau dirender ulang, otomatis memakai Kubi baru.
 
 Nyalakan label AI saat mengunggah video.
